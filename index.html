@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दीपावली की हार्दिक शुभकामनाएं!</title>
+    <!-- Google Fonts for a festive/traditional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Laila:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff9800; /* Deep Orange */
+            --secondary-color: #ffd700; /* Gold */
+            --accent-color: #c62828; /* Deep Red */
+            --text-color: #4e342e; /* Dark Brown */
+            --bg-color-light: #fff8e1; /* Light Cream */
+            --border-color: #ffab40; /* Orange Amber */
+        }
+
+        body {
+            font-family: 'Laila', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ffe082 0%, #ffcc80 25%, #ffa726 50%, #ff8a65 75%, #ff7043 100%);
+            text-align: center;
+            padding: 10px;
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+        .ad-container {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            border: 5px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-family: 'Rozha One', serif;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 3em;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            animation: textGlow 2s infinite alternate;
+        }
+        @keyframes textGlow {
+            from { text-shadow: 0 0 8px var(--secondary-color), 0 0 15px var(--primary-color); }
+            to { text-shadow: 0 0 15px var(--secondary-color), 0 0 25px var(--primary-color), 0 0 35px var(--accent-color); }
+        }
+        img {
+            max-width: 90%;
+            height: auto;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--secondary-color);
+        }
+        .input-form-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .input-form-group input[type="text"] {
+            padding: 12px;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            flex-grow: 1;
+            max-width: 350px;
+            width: calc(100% - 24px);
+            font-size: 1.1em;
+            font-family: 'Laila', sans-serif;
+            background-color: #fffaf0;
+            color: var(--text-color);
+            box-sizing: border-box;
+        }
+        button {
+            padding: 12px 22px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-family: 'Laila', sans-serif;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+        button:hover {
+            background-color: #a71b1b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        #linkOutput {
+            margin-top: 30px;
+            word-wrap: break-word;
+            background-color: #fffde7;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed var(--secondary-color);
+            font-size: 1em;
+            color: var(--text-color);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        #linkOutput a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+        }
+        #linkOutput a:hover {
+            text-decoration: underline;
+        }
+        .sender-message {
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-top: 15px;
+            font-weight: bold;
+            animation: fadeInScale 1.5s ease-out;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .initial-message {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #5d4037;
+            width: 100%;
+        }
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .whatsapp-button {
+            background-color: #25D366;
+        }
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .button-group button {
+            flex-grow: 1;
+            max-width: 180px;
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5em; }
+            .sender-message { font-size: 1.5em; }
+            .container { padding: 15px; }
+            .input-form-group { flex-direction: column; }
+            .input-form-group input[type="text"],
+            .input-form-group button { width: calc(100% - 20px); margin: 5px 0; }
+            .button-group button { width: calc(100% - 20px); margin: 5px 0; }
+        }
+        @media (max-width: 320px) {
+            h1 { font-size: 2em; }
+            .sender-message { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Top Ad Slot (Updated) -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '1ae10f5ea0e9ed1baeaeaf2db66066d9',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/1ae10f5ea0e9ed1baeaeaf2db66066d9/invoke.js"></script>
+    </div>
+
+    <div class="container">
+        <h1 id="mainMessage">दीपावली की हार्दिक शुभकामनाएं!</h1>
+        <p id="senderMessage" class="sender-message" style="display: none;"></p>
+        
+        <img src="laxmi.gif" alt="माँ लक्ष्मी की एनिमेशन" title="दीपावली की हार्दिक शुभकामनाएं!">
+
+        <div id="inputSection" class="input-form-group">
+            <p class="initial-message" id="inputSectionPrompt">अपना शुभ नाम यहाँ लिखें और दिवाली शुभकामना लिंक बनाएं:</p>
+            <input type="text" id="nameInput" placeholder="आपका नाम">
+            <button onclick="generateLink()">लिंक बनाएं</button>
+        </div>
+
+        <div id="linkOutput" style="display: none;">
+            <p>यह लिंक साझा करें:</p>
+            <a id="shareableLink" href="#" target="_blank"></a>
+            <div class="button-group">
+                <button onclick="copyLink()">कॉपी करें</button>
+                <button class="whatsapp-button" onclick="shareOnWhatsApp()">WhatsApp पर शेयर करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Ad Slot (Updated) -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '1ae10f5ea0e9ed1baeaeaf2db66066d9',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/1ae10f5ea0e9ed1baeaeaf2db66066d9/invoke.js"></script>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = ['#FFD700', '#FF4500', '#ADFF2F', '#00BFFF', '#FF69B4'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color, speed, angle) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.speed = speed * (0.8 + Math.random() * 0.4);
+                this.angle = angle;
+                this.velocity = {
+                    x: Math.cos(this.angle) * this.speed,
+                    y: Math.sin(this.angle) * this.speed
+                };
+                this.gravity = 0.05;
+                this.friction = 0.99;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.03 + 0.01;
+                this.size = Math.random() * 3 + 1;
+            }
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+                if (this.alpha < 0) this.alpha = 0;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createBurst(x, y) {
+            const particleCount = 50 + Math.random() * 50;
+            for (let i = 0; i < particleCount; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const speed = Math.random() * 5 + 3;
+                const angle = Math.random() * Math.PI * 2;
+                particles.push(new Particle(x, y, color, speed, angle));
+            }
+        }
+
+        function animateFireworks() {
+            requestAnimationFrame(animateFireworks);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+        }
+
+        function launchInitialFireworks() {
+            setTimeout(() => createBurst(canvas.width * 0.2, canvas.height * 0.2), 500);
+            setTimeout(() => createBurst(canvas.width * 0.8, canvas.height * 0.3), 1200);
+            setTimeout(() => createBurst(canvas.width * 0.5, canvas.height * 0.7), 1800);
+            setTimeout(() => createBurst(canvas.width * 0.3, canvas.height * 0.6), 2500);
+        }
+
+        animateFireworks();
+        launchInitialFireworks();
+
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        const senderName = getQueryParam('sender');
+        const mainMessage = document.getElementById('mainMessage');
+        const senderMessage = document.getElementById('senderMessage');
+        const inputSectionPrompt = document.getElementById('inputSectionPrompt');
+        const nameInput = document.getElementById('nameInput');
+        const linkOutput = document.getElementById('linkOutput');
+        const shareableLink = document.getElementById('shareableLink');
+        let currentShareableLink = '';
+
+        if (senderName) {
+            mainMessage.textContent = 'Happy Diwali!';
+            senderMessage.textContent = `from ${decodeURIComponent(senderName)}`;
+            senderMessage.style.display = 'block';
+            inputSectionPrompt.textContent = 'अपना खुद का दिवाली शुभकामना लिंक बनाने के लिए अपना नाम यहाँ लिखें:';
+            setTimeout(() => {
+                createBurst(canvas.width * 0.4, canvas.height * 0.15);
+                createBurst(canvas.width * 0.6, canvas.height * 0.25);
+            }, 500);
+        } else {
+            mainMessage.textContent = 'दीपावली की हार्दिक शुभकामनाएं!';
+        }
+
+        function generateLink() {
+            const userName = nameInput.value.trim();
+            if (userName) {
+                const currentUrl = window.location.origin + window.location.pathname;
+                const encodedName = encodeURIComponent(userName);
+                const newLink = `${currentUrl}?sender=${encodedName}`;
+                
+                shareableLink.href = newLink;
+                shareableLink.textContent = newLink;
+                currentShareableLink = newLink;
+                linkOutput.style.display = 'block';
+                createBurst(canvas.width * 0.5, canvas.height * 0.5);
+            } else {
+                alert('कृपया अपना शुभ नाम दर्ज करें।');
+            }
+        }
+
+        function copyLink() {
+            if (currentShareableLink) {
+                navigator.clipboard.writeText(currentShareableLink).then(() => {
+                    alert('लिंक सफलतापूर्वक कॉपी हो गया!');
+                }).catch(err => {
+                    console.error('लिंक कॉपी करने में विफल रहा: ', err);
+                    alert('लिंक कॉपी करने में विफल रहा। कृपया इसे मैन्युअल रूप से कॉपी करें।');
+                });
+            } else {
+                alert('कृपया पहले एक लिंक जनरेट करें।');
+            }
+        }
+
+        function shareOnWhatsApp() {
+            if (currentShareableLink) {
+                const userName = nameInput.value.trim();
+                const message = `आपको और आपके परिवार को दीपावली की हार्दिक शुभकामनाएं! ✨🪔\n\nयह प्यारा सा दिवाली शुभकामना संदेश आपके लिए: ${currentShareableLink}\n\nआप भी अपना शुभकामना लिंक बना सकते हैं! 
+                
+                ⚠️किसी भी सिम पर 1 महीने का मुफ्त डेटा पाने के लिए इस लिंक पर क्लिक करें और डाउनलोड करें?✨//www.revenuecpmgate.com/w30gsemifc?key=017e59df605c00d35e7306ad742722bc`;
+                let whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+                if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                    whatsappUrl = `whatsapp://send?text=${encodeURIComponent(message)}`;
+                }
+                window.open(whatsappUrl, '_blank');
+            } else {
+                alert('कृपया पहले एक लिंक जनरेट करें।');
+            }
+        }
+    </script>
+</body>
+</html>
